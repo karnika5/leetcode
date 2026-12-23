@@ -1,42 +1,24 @@
 class Solution:
     def threeSum(self, nums: list[int]) -> list[list[int]]:
-   
-
         nums.sort()
-        result = []
-
-        for i in range(len(nums)):
-
-            # Skip duplicate first elements
-            if i > 0 and nums[i] == nums[i - 1]:
+        res=[]
+        for i in range(len(nums)-2):
+            if i>0 and nums[i]==nums[i-1]:
                 continue
-
-            left = i + 1
-            right = len(nums) - 1
-
-            while left < right:
-
-                total = nums[i] + nums[left] + nums[right]
-
-                if total == 0:
-
-                    result.append([nums[i], nums[left], nums[right]])
-
-                    left += 1
-                    right -= 1
-
-                    # Skip duplicate values on the left
-                    while left < right and nums[left] == nums[left - 1]:
-                        left += 1
-
-                    # Skip duplicate values on the right
-                    while left < right and nums[right] == nums[right + 1]:
-                        right -= 1
-
-                elif total < 0:
-                    left += 1
-
+            l=i+1
+            r=len(nums)-1
+            while l<r:
+                tot=nums[i]+nums[l]+nums[r]
+                if tot==0:
+                    res.append([nums[i],nums[l],nums[r]])
+                    while l<r and nums[l]==nums[l+1]:
+                        l+=1
+                    while l<r and nums[r]==nums[r-1]:
+                        r-=1
+                    l+=1
+                    r-=1
+                elif tot<0:
+                    l+=1
                 else:
-                    right -= 1
-
-        return result
+                    r-=1
+        return res
